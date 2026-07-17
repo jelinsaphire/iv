@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register · Roriri Industrial Visit</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .register-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 50px;
+            padding: 3rem 2.5rem;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .register-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .register-header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #4B0082, #7B2F9D);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .register-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .form-group label i {
+            color: #4B0082;
+            margin-right: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 40px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #4B0082;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(75, 0, 130, 0.1);
+            background: white;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 2rem;
+            padding: 0.5rem 0;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .submit-btn {
+            background: linear-gradient(145deg, #4B0082, #6b2db0);
+            color: white;
+            border: none;
+            padding: 1.3rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+            border-radius: 60px;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(145deg, #2e0057, #4B0082);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -10px #4B0082;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        #errorBanner {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 18px;
+            margin-bottom: 14px;
+            background: #fef2f2;
+            border: 2px solid #f87171;
+            border-radius: 40px;
+            color: #dc2626;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        #successCard {
+            display: none;
+            text-align: center;
+            padding: 36px 16px;
+        }
+
+        #successCard div {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+            font-size: 36px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(34, 197, 94, 0.4);
+        }
+
+        #successCard h3 {
+            font-size: 1.8rem;
+            color: #4B0082;
+            margin-bottom: 8px;
+        }
+
+        .done-btn {
+            margin-top: 22px;
+            padding: 14px 36px;
+            background: linear-gradient(145deg, #4B0082, #6b2db0);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 1rem 3rem;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #4B0082;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        @media (max-width: 700px) {
+            .register-container {
+                margin: 20px;
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <ul>
+            <li><a href="index.html">🏠 Home</a></li>
+            <li><a href="packages.html">📦 Packages</a></li>
+            <li><a href="gallery.html">🖼️ Gallery</a></li>
+            <li><a href="contact.html">📞 Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="register-container">
+        <div class="register-header">
+            <h1><i class="fas fa-user-plus"></i> Student Registration</h1>
+            <p>Join Roriri Industrial Visit Program</p>
+        </div>
+
+        <form id="registrationForm">
+            <div class="form-group">
+                <label><i class="fas fa-user"></i> Full Name *</label>
+                <input type="text" name="name" placeholder="Enter your name" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-envelope"></i> Email *</label>
+                <input type="email" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-phone"></i> Phone Number *</label>
+                <input type="tel" name="phone" placeholder="Enter your phone number" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-graduation-cap"></i> College Name *</label>
+                <input type="text" name="college" placeholder="Enter your college name" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-calendar"></i> Year of Study</label>
+                <select name="year">
+                    <option>1st Year</option>
+                    <option>2nd Year</option>
+                    <option>3rd Year</option>
+                    <option>4th Year</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-box"></i> Select Package *</label>
+                <select name="package" required>
+                    <option value="">Choose a package</option>
+                    <option value="1">Basic Campus Tour (₹5,000)</option>
+                    <option value="2">Full Day Technical Visit (₹10,000)</option>
+                    <option value="3">Overnight Stay + Workshop (₹15,000)</option>
+                    <option value="4">Custom Industrial Training (₹20,000)</option>
+                    <option value="5">Group Package (10+ students) (₹8,000)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-users"></i> Number of Students</label>
+                <input type="number" name="students" min="1" placeholder="1">
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-utensils"></i> Meal Preference</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="meal" value="veg"> Veg</label>
+                    <label><input type="radio" name="meal" value="nonveg"> Non-Veg</label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-calendar-check"></i> Preferred Visit Date *</label>
+                <input type="date" name="visit_date" required>
+            </div>
+            <div class="form-group">
+                <label><i class="fas fa-comment"></i> Special Requests</label>
+                <textarea name="message" rows="3" placeholder="Any special requirements..."></textarea>
+            </div>
+
+            <div id="errorBanner">
+                <i class="fas fa-exclamation-circle"></i>
+                <span id="errorMsg">Something went wrong.</span>
+            </div>
+
+            <button type="submit" class="submit-btn" id="submitBtn">
+                <span id="btnSpinner"
+                    style="display:none; width:20px; height:20px; border:3px solid rgba(255,255,255,0.4); border-top-color:white; border-radius:50%; animation:spin 0.7s linear infinite;"></span>
+                <span id="btnText"><i class="fas fa-paper-plane"></i> Register Now</span>
+            </button>
+        </form>
+
+        <div id="successCard">
+            <div>✓</div>
+            <h3>Registration Successful! 🎉</h3>
+            <p>நீங்க successfully register ஆனீங்க! விரைவில் உங்களை contact பண்றோம்.</p>
+            <div id="regIdBadge"
+                style="display:inline-block; margin-top:16px; padding:8px 24px; background:#f0fdf4; border:2px solid #86efac; border-radius:50px; color:#16a34a; font-weight:700;">
+                Registration ID: #—</div>
+            <div id="regDetails"
+                style="background:#f8f3ff; border-radius:24px; padding:18px 22px; margin-top:18px; text-align:left; font-size:1rem; color:#334155; line-height:2.2; border:1px solid rgba(75,0,130,0.1);">
+            </div>
+            <button class="done-btn" onclick="location.reload()"><i class="fas fa-check"></i> Done</button>
+        </div>
+    </div>
+
+    <style>
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            const payload = Object.fromEntries(formData);
+            payload.students = parseInt(payload.students) || 1;
+            payload.meal = payload.meal || 'veg';
+
+            const btn = document.getElementById('submitBtn');
+            const spinner = document.getElementById('btnSpinner');
+            const btnText = document.getElementById('btnText');
+            const form = document.getElementById('registrationForm');
+            const successCard = document.getElementById('successCard');
+
+            btn.disabled = true;
+            spinner.style.display = 'inline-block';
+            btnText.style.display = 'none';
+
+            try {
+                const res = await fetch('register.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    const r = data.registration;
+                    document.getElementById('regIdBadge').textContent = 'Registration ID: #' + r.id;
+                    document.getElementById('regDetails').innerHTML =
+                        '👤 <b>Name:</b> ' + r.full_name + '<br>' +
+                        '🏫 <b>College:</b> ' + r.college_name + '<br>' +
+                        '📦 <b>Package:</b> ' + r.package_name + '<br>' +
+                        '👥 <b>Students:</b> ' + r.num_students + '<br>' +
+                        '💰 <b>Total:</b> ₹' + r.total_amount + '<br>' +
+                        '📅 <b>Date:</b> ' + r.visit_date + '<br>' +
+                        '🍽️ <b>Meal:</b> ' + r.meal_pref;
+                    form.style.display = 'none';
+                    successCard.style.display = 'block';
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            } catch (err) {
+                alert('Connection error. Ensure XAMPP Apache/MySQL running on localhost.');
+            } finally {
+                btn.disabled = false;
+                spinner.style.display = 'none';
+                btnText.style.display = 'inline-flex';
+            }
+        });
+    </script>
+</body>
+
+</html>

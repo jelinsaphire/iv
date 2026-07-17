@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packages · Roriri Industrial Visit</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: #f4f7fc;
+            color: #1e2b3a;
+            line-height: 1.5;
+        }
+
+        /* ========== NAVIGATION ========== */
+        nav {
+            background: white;
+            padding: 0.7rem 3rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.02);
+            border-bottom: 1px solid #eef2f6;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 2.8rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        nav ul li:first-child {
+            margin-right: auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .company-logo {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        nav ul li a {
+            text-decoration: none !important;
+            border: none !important;
+            outline: none;
+            box-shadow: none;
+            font-weight: 530;
+            font-size: 1.18rem;
+            color: #2c3f5c;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.4rem 0;
+            background: transparent;
+            transition: color 0.2s;
+        }
+
+        nav ul li a i {
+            color: #6b3f8c;
+            font-size: 1.25rem;
+            transition: color 0.2s;
+        }
+
+        nav ul li a:hover {
+            color: #4B0082;
+        }
+
+        nav ul li a:hover i {
+            color: #4B0082;
+        }
+
+        nav ul li a.active {
+            color: #4B0082;
+            font-weight: 620;
+            border-bottom: 2px solid #4B0082;
+        }
+
+        /* ========== PACKAGES SECTION – BLUR BACKGROUND IMAGE FULL CARD ========== */
+        .packages-section {
+            max-width: 1400px;
+            margin: 3rem auto 5rem;
+            padding: 2rem 2rem;
+        }
+
+        .packages-section h2 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #0f2b40;
+            text-align: center;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            background: linear-gradient(145deg, #1e2b3a, #4B0082);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .packages-section .subhead {
+            text-align: center;
+            font-size: 1.3rem;
+            color: #2c445e;
+            background: rgba(230, 237, 248, 0.8);
+            backdrop-filter: blur(4px);
+            max-width: 750px;
+            margin: 0 auto 3rem auto;
+            padding: 0.8rem 2.5rem;
+            border-radius: 60px;
+            box-shadow: 0 8px 20px rgba(75, 0, 130, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        .packages-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        /* ----- CARD – SHORTER, COMPACT, STYLISH ----- */
+        .card {
+            width: 320px;
+            /* slightly narrower */
+            min-height: 480px;
+            /* REDUCED HEIGHT - much shorter */
+            border-radius: 40px;
+            box-shadow: 0 25px 35px -20px rgba(60, 20, 80, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            background-color: transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-12px) scale(1.01);
+            box-shadow: 0 40px 50px -18px #4B0082;
+        }
+
+        /* Background image – covers entire card, blurred */
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            filter: blur(10px) brightness(0.7);
+            z-index: 0;
+            transition: filter 0.3s;
+        }
+
+        /* individual card images */
+        .card:nth-child(1)::before {
+            background-image: url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&auto=format');
+        }
+
+        .card:nth-child(2)::before {
+            background-image: url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&auto=format');
+        }
+
+        .card:nth-child(3)::before {
+            background-image: url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&auto=format');
+        }
+
+        .card:nth-child(4)::before {
+            background-image: url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?w=600&auto=format');
+        }
+
+        .card:nth-child(5)::before {
+            background-image: url('https://images.unsplash.com/photo-1543269664-7eef42226a21?w=600&auto=format');
+        }
+
+        .card:hover::before {
+            filter: blur(8px) brightness(0.65);
+        }
+
+        /* Content overlay – clean, compact */
+        .card-content {
+            position: relative;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.82);
+            /* slightly more opaque */
+            backdrop-filter: blur(2px);
+            margin: 1rem 1rem 1.2rem 1rem;
+            padding: 1.2rem 1.2rem 1.5rem;
+            border-radius: 32px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            box-shadow: 0 12px 25px -10px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        /* price tag – smaller to match compact card */
+        .price-tag {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #4B0082;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 0.3rem;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 0.2rem 1rem;
+            border-radius: 50px;
+            width: fit-content;
+            backdrop-filter: blur(2px);
+            border: 1px solid white;
+        }
+
+        .price-tag i {
+            font-size: 1.8rem;
+            color: #f5b342;
+        }
+
+        .card h3 {
+            font-size: 1.8rem;
+            /* slightly smaller */
+            font-weight: 700;
+            margin: 0.3rem 0 0.5rem;
+            color: #14273e;
+            letter-spacing: -0.02em;
+            border-left: 4px solid #9f6eff;
+            padding-left: 0.8rem;
+        }
+
+        .card p {
+            font-size: 1rem;
+            margin: 0.3rem 0;
+            color: #1e344d;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .card p i {
+            color: #5a2d8c;
+            width: 22px;
+            font-size: 1.1rem;
+        }
+
+        .card ul {
+            list-style: none;
+            margin: 0.7rem 0 0.8rem;
+            flex: 1;
+        }
+
+        .card ul li {
+            font-size: 0.98rem;
+            /* compact text */
+            padding: 0.3rem 0;
+            border-bottom: 1px dashed rgba(100, 70, 150, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #162b40;
+        }
+
+        .card ul li::before {
+            content: "✨";
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .not-included {
+            color: #b01010 !important;
+            font-weight: 600;
+            font-size: 0.98rem;
+        }
+
+        .not-included i {
+            color: #b01010 !important;
+        }
+
+        .card.highlight .card-content {
+            background: rgba(255, 245, 220, 0.88);
+            border: 2px solid #ffc107;
+        }
+
+        .join-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #d15675, #b488d8);
+            color: white;
+            padding: 1.2rem 3rem;
+            border-radius: 60px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            text-decoration: none;
+            width: 100%;
+            box-shadow: 0 20px 30px -10px #d859bc;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .join-btn:hover {
+            background: linear-gradient(135deg, #3b791f, #d36032);
+            transform: scale(1.03);
+            box-shadow: 0 25px 35px -8px #1c856e;
+        }
+
+        .join-btn {
+            font-size: 1.2rem;
+            padding: 1rem 2rem;
+        }
+
+        /* ========== FOOTER ========== */
+        .site-footer {
+            background: #0f1a2c;
+            color: #e2e9f2;
+            padding: 4rem 3rem 2.5rem;
+            font-size: 1.1rem;
+            border-top: 6px solid #4B0082;
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.5rem;
+        }
+
+        /* Footer column with logo */
+        .footer-col:first-child {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-logo-img {
+            height: 50px;
+            width: auto;
+            border-radius: 10px;
+        }
+
+        .footer-logo h3 {
+            font-size: 1.4rem;
+            color: white;
+            margin: 0;
+        }
+
+        .footer-brand-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff, #c7b3ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-col p {
+            margin: 0.8rem 0;
+            opacity: 0.85;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-col p i {
+            color: #b180ff;
+            width: 26px;
+            font-size: 1.2rem;
+        }
+
+        .footer-col h4 {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.01em;
+            border-left: 4px solid #9f6eff;
+            padding-left: 1rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: #cbd5e6;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .footer-col ul li a i {
+            color: #9d75cf;
+            font-size: 0.9rem;
+            width: 22px;
+        }
+
+        .footer-col ul li a:hover {
+            color: white;
+            transform: translateX(6px);
+        }
+
+        /* Programs list - no click */
+        .footer-col ul li:not(.has-link) {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #cbd5e6;
+            font-size: 0.95rem;
+            cursor: default;
+        }
+
+        .footer-col ul li:not(.has-link) i {
+            color: #9d75cf;
+            font-size: 0.9rem;
+            width: 22px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: white;
+            background: #1e2740;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: #4B0082;
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            max-width: 1300px;
+            margin: 0 auto;
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: #8a9bb8;
+            font-size: 0.9rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom .credits i {
+            color: #b180ff;
+            margin: 0 3px;
+        }
+
+        .footer-bottom .legal a {
+            color: #8a9bb8;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.2s;
+        }
+
+        .footer-bottom .legal a:hover {
+            color: white;
+        }
+
+        /* ========== BEAUTIFUL GO TO TOP BUTTON ========== */
+        .go-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #4B0082, #7B2F9D);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            box-shadow: 0 5px 20px rgba(75, 0, 130, 0.4);
+        }
+
+        .go-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .go-top:hover {
+            background: linear-gradient(135deg, #7B2F9D, #4B0082);
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 10px 30px rgba(75, 0, 130, 0.6);
+        }
+
+        /* responsive */
+        @media (max-width: 968px) {
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 700px) {
+            nav ul {
+                gap: 1rem;
+                padding: 0.3rem 0;
+            }
+
+            .packages-section h2 {
+                font-size: 2.5rem;
+            }
+
+            .subhead {
+                font-size: 1rem;
+            }
+
+            .card {
+                width: 300px;
+                min-height: 460px;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-col h4 {
+                text-align: center;
+                border-left: none;
+                border-bottom: 2px solid #9f6eff;
+                padding-bottom: 0.5rem;
+                display: inline-block;
+            }
+
+            .footer-col p {
+                justify-content: center;
+            }
+
+            .footer-col ul li a {
+                justify-content: center;
+            }
+
+            .footer-logo-wrapper {
+                justify-content: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 0.8rem;
+                text-align: center;
+            }
+
+            .footer-bottom .legal a {
+                margin: 0 0.8rem;
+            }
+
+            .go-top {
+                width: 45px;
+                height: 45px;
+                font-size: 1.4rem;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .go-top {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION WITH COMPANY LOGO -->
+    <nav>
+        <ul>
+            <li><img src="assets/logon.png" alt="Roriri logo" class="company-logo"></li>
+            <li><a href="index.html"> Home</a></li>
+            <li><a href="gallery.html"> Gallery</a></li>
+            <li><a href="packages.html" class="active"> Packages</a></li>
+            <li><a href="contact.html"> Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- MAIN PACKAGES SECTION -->
+    <section class="packages-section">
+        <h2>✨ Industrial Visit Packages ✨</h2>
+        <div class="subhead">Learn, explore, and experience the real industrial world with our special visit packages.
+        </div>
+
+        <div class="packages-container">
+
+            <!-- card 1 – Starting Combo -->
+            <div class="card">
+                <div class="card-content">
+                    <span class="price-tag"><i class="fas fa-briefcase"></i> ₹200</span>
+                    <h3>Starting Combo</h3>
+                    <p><i class="far fa-clock"></i> 9:30 AM – 1:30 PM</p>
+                    <ul>
+                        <li>Overview of IT Sector</li>
+                        <li>Welcome Drink</li>
+                        <li>Fun Activity</li>
+                        <li>Photo Session</li>
+                        <li>Certificate</li>
+                    </ul>
+                    <p class="not-included"><i class="fas fa-utensils"></i> Lunch ❌ Not Included</p>
+                    <br>
+                    <a href="contact.html" class="join-btn">
+                        <i class="fas fa-hand-point-right"></i> Join Us
+                    </a>
+                </div>
+            </div>
+
+            <!-- card 2 – Innovation + Trial Combo (highlight) -->
+            <div class="card highlight">
+                <div class="card-content">
+                    <span class="price-tag"><i class="fas fa-flask"></i> ₹350</span>
+                    <h3>Innovation + Trial</h3>
+                    <p><i class="far fa-clock"></i> 9:30 AM – 1:30 PM</p>
+                    <ul>
+                        <li>Overview of IT Sector</li>
+                        <li>Welcome Drink</li>
+                        <li>Fun Activity</li>
+                        <li>Photo Session</li>
+                        <li>Cake Cutting</li>
+                        <li>Certificate</li>
+                    </ul>
+                    <p class="not-included"><i class="fas fa-utensils"></i> Lunch ❌ Not Included</p>
+                    <br>
+                    <a href="contact.html" class="join-btn">
+                        <i class="fas fa-hand-point-right"></i> Join Us
+                    </a>
+                </div>
+            </div>
+
+            <!-- card 3 – SnapLearn Combo -->
+            <div class="card">
+                <div class="card-content">
+                    <span class="price-tag"><i class="fas fa-camera"></i> ₹450</span>
+                    <h3>SnapLearn Combo</h3>
+                    <p><i class="far fa-clock"></i> 9:30 AM – 4:00 PM</p>
+                    <ul>
+                        <li>Overview of IT Sector</li>
+                        <li>Welcome Drink</li>
+                        <li>Fun Activity</li>
+                        <li>Photo Session</li>
+                        <li>Cake Cutting</li>
+                        <li>Lunch</li>
+                        <li>Certificate</li>
+                    </ul>
+                    <p><i class="fas fa-utensils"></i> Veg Meals / Non-Veg Biryani</p>
+                    <br>
+                    <a href="contact.html" class="join-btn">
+                        <i class="fas fa-hand-point-right"></i> Join Us
+                    </a>
+                </div>
+            </div>
+
+            <!-- card 4 – TechVibe Combo -->
+            <div class="card">
+                <div class="card-content">
+                    <span class="price-tag"><i class="fas fa-bolt"></i> ₹750</span>
+                    <h3>TechVibe Combo</h3>
+                    <p><i class="fas fa-users"></i> Min 30 students</p>
+                    <p><i class="far fa-clock"></i> 9:30 AM – 4:00 PM</p>
+                    <ul>
+                        <li>Overview of IT Sector</li>
+                        <li>Welcome Drink</li>
+                        <li>Fun Activity</li>
+                        <li>Photo Session</li>
+                        <li>Cake Cutting</li>
+                        <li>Rain Dance</li>
+                        <li>Lunch</li>
+                        <li>Certificate</li>
+                    </ul>
+                    <p><i class="fas fa-utensils"></i> Veg / Non-Veg Biryani</p>
+                    <br>
+                    <a href="contact.html" class="join-btn">
+                        <i class="fas fa-hand-point-right"></i> Join Us
+                    </a>
+                </div>
+            </div>
+
+            <!-- card 5 – Work & Wonder Combo -->
+            <div class="card">
+                <div class="card-content">
+                    <span class="price-tag"><i class="fas fa-mountain-sun"></i> ₹1500</span>
+                    <h3>Work & Wonder</h3>
+                    <p><i class="far fa-clock"></i> 10:00 AM – 10:00 PM</p>
+                    <ul>
+                        <li>Overview IT Sector</li>
+                        <li>Fun Activity</li>
+                        <li>Cake Cutting</li>
+                        <li>Rain Dance</li>
+                        <li>Kalakad One Day Trip</li>
+                        <li>Fire Camp</li>
+                        <li>Lunch+Dinner+Breakfast</li>
+                        <li>Certificate</li>
+                    </ul>
+                    <p><i class="fas fa-utensils"></i> Veg / Non-Veg</p>
+                    <p><i class="fas fa-moon"></i> Dinner: Chapathi & Gravy</p>
+                    <p><i class="fas fa-sun"></i> Breakfast: Mini Tiffin</p>
+                    <br>
+                    <a href="contact.html" class="join-btn">
+                        <i class="fas fa-hand-point-right"></i> Join Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Beautiful Go to Top Button -->
+    <button onclick="scrollToTop()" id="goTopBtn" class="go-top" title="Go to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- FOOTER WITH COMPANY LOGO -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <!-- Column 1: Company Info with Logo -->
+            <div class="footer-col">
+                <div class="footer-logo-wrapper">
+                    <img src="assets/logo.jpeg" alt="Roriri Logo" class="footer-logo-img">
+                    <span class="footer-brand-name">Roriri Software</span>
+                </div>
+                <p><i class="fas fa-map-marker-alt"></i> Kalakkad, Keela Karuvelankulam, Tirunelveli, Tamil Nadu-627502
+                </p>
+                <p><i class="fas fa-phone-alt"></i> +91 7338941579</p>
+                <p><i class="fas fa-envelope"></i> admin@roririsoft.com</p>
+                <p><i class="far fa-clock"></i> Mon – Sat · 9:00 – 17:00</p>
+            </div>
+
+            <!-- Column 2: Quick Links -->
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+                    <li><a href="packages.html"><i class="fas fa-chevron-right"></i> Visit Packages</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Programs - NO CLICKS -->
+            <div class="footer-col">
+                <h4>Programs</h4>
+                <ul>
+                    <li><i class="fas fa-building"></i> Live IT Company Tour</li>
+                    <li><i class="fas fa-diagram-project"></i> Real Project Workflow</li>
+                    <li><i class="fas fa-people-arrows"></i> Team Meeting & Agile Process</li>
+                    <li><i class="fas fa-file-signature"></i> Resume Building Session</li>
+                    <li><i class="fas fa-handshake"></i> HR Interview Tips</li>
+                    <li><i class="fas fa-database"></i> Database & Server Access Demo</li>
+                    <li><i class="fas fa-cloud-sun"></i> Cloud Computing Basics</li>
+                    <li><i class="fas fa-code-branch"></i> Git & Version Control Demo</li>
+                </ul>
+            </div>
+
+            <!-- Column 4: Social Media -->
+            <div class="footer-col">
+                <h4>Connect With Us</h4>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/roriri_it_park/" target="_blank" rel="noopener noreferrer"><i
+                            class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/RoririSoftwareSolutionsPvtLtd/" target="_blank"
+                        rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.linkedin.com/company/roriri-software-solutions-pvt-ltd/" target="_blank"
+                        rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.youtube.com/@roriri_soft" target="_blank" rel="noopener noreferrer"><i
+                            class="fab fa-youtube"></i></a>
+                </div>
+                <p style="margin-top: 1.5rem; font-size: 0.9rem;">
+                    <i class="fas fa-star" style="color: #f5b342;"></i> Shaping Engineers for Tomorrow
+                </p>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="footer-bottom">
+            <div class="credits">© 2025 Roriri Software Solutions <i class="fas fa-heart" style="color: #b180ff;"></i>
+                Industrial Visit Division</div>
+            <div class="legal"><a href="#">Privacy</a><a href="#">Terms</a></div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== BEAUTIFUL GO TO TOP BUTTON FUNCTIONALITY =====
+        const goTopBtn = document.getElementById('goTopBtn');
+
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 300) {
+                goTopBtn.classList.add('show');
+            } else {
+                goTopBtn.classList.remove('show');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Hide button initially
+        window.addEventListener('load', function () {
+            if (window.scrollY <= 300) {
+                goTopBtn.classList.remove('show');
+            }
+        });
+    </script>
+
+</body>
+
+</html>

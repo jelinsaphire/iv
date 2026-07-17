@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact · Roriri Industrial Visit</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://unpkg.com/html5-qrcode@2.3.4/html5-qrcode.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: #f4f7fc;
+            color: #1e2b3a;
+            line-height: 1.5;
+        }
+
+        nav {
+            background: white;
+            padding: 0.7rem 3rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.02);
+            border-bottom: 1px solid #eef2f6;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 2.8rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        nav ul li:first-child {
+            margin-right: auto;
+            display: flex;
+            align-items: center;
+        }
+
+        .company-logo {
+            height: 48px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        nav ul li a {
+            text-decoration: none !important;
+            border: none !important;
+            outline: none;
+            box-shadow: none;
+            font-weight: 530;
+            font-size: 1.18rem;
+            color: #2c3f5c;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.4rem 0;
+            background: transparent;
+            transition: color 0.2s;
+        }
+
+        nav ul li a i {
+            color: #6b3f8c;
+            font-size: 1.25rem;
+            transition: color 0.2s;
+        }
+
+        nav ul li a:hover {
+            color: #4B0082;
+        }
+
+        nav ul li a:hover i {
+            color: #4B0082;
+        }
+
+        nav ul li a.active {
+            color: #4B0082;
+            font-weight: 620;
+            border-bottom: 2px solid #4B0082;
+        }
+
+        .contact-section {
+            max-width: 1300px;
+            margin: 3rem auto 5rem;
+            padding: 1rem 2rem;
+        }
+
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            justify-content: center;
+        }
+
+        .location-box {
+            flex: 1 1 350px;
+            background: white;
+            border-radius: 48px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 30px 40px -25px rgba(60, 20, 80, 0.3);
+            border: 1px solid rgba(200, 180, 240, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .location-box:hover {
+            transform: translateY(-8px);
+        }
+
+        .location-box h2 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #14273e;
+            margin-bottom: 1.5rem;
+            border-left: 6px solid #8a4fff;
+            padding-left: 1.2rem;
+        }
+
+        .location-box iframe {
+            border-radius: 32px;
+            box-shadow: 0 15px 25px -10px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            height: 260px;
+        }
+
+        .location-box p {
+            margin-top: 1.2rem;
+            font-size: 1.2rem;
+            color: #2f4462;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .location-box p i {
+            color: #b180ff;
+        }
+
+        .contact-box {
+            flex: 1 1 400px;
+            background: white;
+            border-radius: 48px;
+            padding: 2.5rem 2.5rem;
+            box-shadow: 0 30px 40px -25px rgba(60, 20, 80, 0.3);
+            border: 1px solid rgba(200, 180, 240, 0.3);
+            transition: transform 0.3s;
+        }
+
+        .contact-box:hover {
+            transform: translateY(-8px);
+        }
+
+        .contact-box h2 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #14273e;
+            margin-bottom: 1.5rem;
+            border-left: 6px solid #ff8a5c;
+            padding-left: 1.2rem;
+        }
+
+        .contact-details p {
+            font-size: 1.2rem;
+            margin: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: #f8f3ff;
+            padding: 0.8rem 1.2rem;
+            border-radius: 50px;
+        }
+
+        .contact-details p i {
+            width: 32px;
+            font-size: 1.6rem;
+            color: #4B0082;
+        }
+
+        .qr-scan-box {
+            margin: 2rem 0 1.5rem;
+            background: linear-gradient(145deg, #e8e5eb, #ebe8ee);
+            border-radius: 40px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            border: 3px solid #ad48a8;
+            box-shadow: 0 20px 40px -15px rgba(75, 0, 130, 0.5);
+        }
+
+        .qr-scan-box h3 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: rgb(14, 11, 11);
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .qr-scan-box p {
+            font-size: 1.2rem;
+            color: rgba(22, 20, 20, 0.9);
+            margin-bottom: 1.5rem;
+        }
+
+        .scan-button {
+            background: white;
+            color: #4B0082;
+            border: 2px solid #ffd700;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin: 1rem 0 0.5rem;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .scan-button i {
+            font-size: 1.5rem;
+        }
+
+        .scan-button:hover {
+            background: #ffd700;
+            color: #4B0082;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px -8px #000;
+        }
+
+        #qr-reader-container {
+            background: white;
+            border-radius: 40px;
+            padding: 2rem;
+            margin: 2rem 0;
+            box-shadow: 0 20px 40px -15px rgba(75, 0, 130, 0.3);
+            display: none;
+            border: 3px solid #4B0082;
+        }
+
+        #qr-reader {
+            border: none !important;
+            border-radius: 30px;
+            overflow: hidden;
+        }
+
+        .scanner-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .close-scanner {
+            background: #ff4444;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .close-scanner:hover {
+            background: #cc0000;
+            transform: scale(1.1);
+        }
+
+        .form-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 9999;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 600px;
+            margin: 30px auto;
+            border-radius: 50px;
+            padding: 2.5rem;
+            position: relative;
+            animation: slideUp 0.5s ease;
+            border: 3px solid #4B0082;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(100px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 2.5rem;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s;
+            width: 50px;
+            height: 50px;
+            background: #f0f0f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-modal:hover {
+            color: #4B0082;
+            background: #e0e0e0;
+        }
+
+        .modal-content h2 {
+            font-size: 2.5rem;
+            color: #4B0082;
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+
+        .modal-content p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .form-group label i {
+            color: #4B0082;
+            margin-right: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 40px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #4B0082;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(75, 0, 130, 0.1);
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 2rem;
+            padding: 0.5rem 0;
+        }
+
+        .radio-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .radio-group input[type="radio"] {
+            width: auto;
+            margin-right: 5px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(145deg, #4B0082, #6b2db0);
+            color: white;
+            border: none;
+            padding: 1.3rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+            border-radius: 60px;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(145deg, #2e0057, #4B0082);
+            transform: translateY(-3px);
+            box-shadow: 0 20px 30px -10px #4B0082;
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* ========== FOOTER - CREATIVE & MODERN ========== */
+        .site-footer {
+            background: linear-gradient(135deg, #0f1a2c 0%, #1a2a3f 100%);
+            color: #e2e9f2;
+            padding: 4rem 3rem 2rem;
+            border-top: 1px solid rgba(75, 0, 130, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .site-footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4B0082, #9f6eff, #ff8a5c, #4B0082);
+            background-size: 300% 100%;
+            animation: gradientMove 3s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-logo-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .footer-logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo-img {
+            height: 55px;
+            width: auto;
+            object-fit: contain;
+            background: white;
+            padding: 5px 12px;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .footer-brand-name {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff, #c7b3ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-col p {
+            margin: 0.8rem 0;
+            opacity: 0.85;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-col p i {
+            color: #b180ff;
+            width: 26px;
+            font-size: 1.2rem;
+        }
+
+        .footer-col h4 {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(90deg, #9f6eff, #ff8a5c);
+            border-radius: 3px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: #cbd5e6;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+            font-size: 0.98rem;
+        }
+
+        .footer-col ul li i {
+            color: #9d75cf;
+            font-size: 1rem;
+            width: 24px;
+        }
+
+        .footer-col ul li a:hover {
+            color: white;
+            transform: translateX(6px);
+        }
+
+        .footer-col ul li a:hover i {
+            color: #ffd700;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: white;
+            background: linear-gradient(145deg, #2a2f4b, #1e2338);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            transition: all 0.3s;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .social-links a:hover {
+            background: #4B0082;
+            transform: translateY(-6px) scale(1.05);
+            box-shadow: 0 8px 20px rgba(75, 0, 130, 0.4);
+        }
+
+        .footer-bottom {
+            max-width: 1300px;
+            margin: 0 auto;
+            text-align: center;
+            padding-top: 2.5rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: #9daec9;
+            font-size: 0.9rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom .credits i {
+            color: #ff6b6b;
+            margin: 0 4px;
+            animation: heartbeat 1.5s ease infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        .footer-bottom .legal a {
+            color: #b7c7e0;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom .legal a:hover {
+            color: #9f6eff;
+        }
+
+        /* ========== BEAUTIFUL GO TO TOP BUTTON ========== */
+        .go-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #4B0082, #7B2F9D);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            box-shadow: 0 5px 20px rgba(75, 0, 130, 0.4);
+        }
+
+        .go-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .go-top:hover {
+            background: linear-gradient(135deg, #7B2F9D, #4B0082);
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 10px 30px rgba(75, 0, 130, 0.6);
+        }
+
+        /* responsive */
+        @media (max-width: 968px) {
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 700px) {
+            nav ul {
+                gap: 1.5rem;
+                padding: 0.5rem 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about h2 {
+                font-size: 2.2rem;
+            }
+
+            .about>p {
+                font-size: 1.1rem;
+                padding: 1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-col h4 {
+                text-align: center;
+                border-left: none;
+                border-bottom: 2px solid #9f6eff;
+                padding-bottom: 0.5rem;
+                display: inline-block;
+            }
+
+            .footer-col p {
+                justify-content: center;
+            }
+
+            .footer-col ul li a {
+                justify-content: center;
+            }
+
+            .footer-logo {
+                justify-content: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 0.8rem;
+                text-align: center;
+            }
+
+            .footer-bottom .legal a {
+                margin: 0 0.8rem;
+            }
+
+            .go-top {
+                width: 45px;
+                height: 45px;
+                font-size: 1.4rem;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .go-top {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <ul>
+            <li><img src="assets/logon.png" alt="Roriri logo" class="company-logo"></li>
+            <li><a href="index.html"> Home </a></li>
+            <li><a href="gallery.html"> Gallery</a></li>
+            <li><a href="packages.html"></i> Packages</a></li>
+            <li><a href="contact.html" class="active"> Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <section class="contact-section">
+        <div class="contact-container">
+            <div class="location-box">
+                <h2>Our Location</h2><br>
+                <iframe
+                    src="https://www.google.com/maps?q=RORIRI%20Software%20Solutions%20Pvt%20Ltd%20Kalakad%20Tirunelveli&output=embed"
+                    width="100%" height="1200px" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                <br><br>
+                <p><i class="fas fa-location-dot"></i> <b>RORIRI IT PARK, Nallanathapuram,<br> Kalakad, Keela
+                        Karuvelankulam,<br>Tirunelveli, Tamil Nadu-627502</b></p>
+                <br>
+                <p><i class="fas fa-clock"></i> <b>Visit hours: 9:00 – 17:00</b></p>
+            </div>
+
+            <div class="contact-box">
+                <h2>Contact Us</h2>
+                <div class="contact-details">
+                    <p><i class="fas fa-phone-alt"></i> <b><a href="tel:+917338941579">+91 73389 41579</a></b></p>
+                    <p><i class="fas fa-envelope"></i> <b><a
+                                href="mailto:admin@roririsoft.com">admin@roririsoft.com</a></b></p>
+                    <p><i class="fas fa-globe"></i> <b><a href="https://educationaltour.roririsoft.com"
+                                target="_blank">educationaltour.roririsoft.com</a></b></p>
+                </div>
+
+                <div class="qr-scan-box">
+                    <h3>Register</h3>
+                    <p>Click to open the registration form</p>
+                    <button class="scan-button" id="scanButton">
+                        <i class="fas fa-camera"></i> Register Me
+                    </button>
+                </div>
+
+                <div id="qr-reader-container">
+                    <div class="scanner-header">
+                        <h3><i class="fas fa-camera"></i> Scan QR Code</h3>
+                        <button class="close-scanner" id="closeScanner">&times;</button>
+                    </div>
+                    <div id="qr-reader"></div>
+                    <div id="scan-result" class="scan-result"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Modal -->
+    <div class="form-modal" id="registrationModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2><i class="fas fa-industry"></i> Industrial Visit Registration</h2>
+            <p>Fill your details to book your Industrial Visit</p>
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> Full Name *</label>
+                    <input type="text" name="name" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> Email *</label>
+                    <input type="email" name="email" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-phone"></i> Phone Number *</label>
+                    <input type="tel" name="phone" placeholder="Enter your phone number" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-graduation-cap"></i> College Name *</label>
+                    <input type="text" name="college" placeholder="Enter your college name" required>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-calendar"></i> Year of Study</label>
+                    <select name="year">
+                        <option>1st Year</option>
+                        <option>2nd Year</option>
+                        <option>3rd Year</option>
+                        <option>4th Year</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-box"></i> Select Package *</label>
+                    <select name="package" required>
+                        <option value="">Choose a package</option>
+                        <option value="1">Starting Combo (₹200)</option>
+                        <option value="2">Innovation + Trial (₹350) – Cake Cutting</option>
+                        <option value="3">Snaplearn Combo (₹450) – Lunch Included</option>
+                        <option value="4">Work & Wonder (₹1500) – Lunch + Rain Dance + Trip</option>
+                        <option value="5">TechVibe Combo (₹750) – Lunch + Rain Dance</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-users"></i> Number of Students</label>
+                    <input type="number" name="students" min="1" placeholder="Count">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-utensils"></i> Meal Preference</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="meal" value="veg"> Veg</label>
+                        <label><input type="radio" name="meal" value="nonveg"> Non-Veg</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-calendar-check"></i> Preferred Date</label>
+                    <input type="date" name="date">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-comment"></i> Special Requests</label>
+                    <textarea name="message" rows="3" placeholder="Any special requirements..."></textarea>
+                </div>
+
+                <div id="errorBanner"
+                    style="display:none; align-items:center; gap:10px; padding:12px 18px; margin-bottom:14px; background:#fef2f2; border:2px solid #f87171; border-radius:40px; color:#dc2626; font-size:1rem; font-weight:600;">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span id="errorMsg">Something went wrong.</span>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span id="btnSpinner"
+                        style="display:none; width:20px; height:20px; border:3px solid rgba(255,255,255,0.4); border-top-color:white; border-radius:50%; animation:_spin 0.7s linear infinite; flex-shrink:0;"></span>
+                    <span id="btnText"><i class="fas fa-paper-plane"></i> Register Now</span>
+                </button>
+            </form>
+
+            <div id="successCard"
+                style="display:none; text-align:center; padding:36px 16px; animation:_popIn 0.4s cubic-bezier(0.175,0.885,0.32,1.275);">
+                <div
+                    style="width:76px; height:76px; border-radius:50%; background:linear-gradient(135deg,#22c55e,#16a34a); display:flex; align-items:center; justify-content:center; margin:0 auto 18px; font-size:36px; color:white; box-shadow:0 10px 30px rgba(34,197,94,0.4);">
+                    ✓</div>
+                <h3 style="font-size:1.8rem; color:#4B0082; margin-bottom:8px;">Visit Booked Successfully! 🎉</h3>
+                <p>Your Industrial Visit has been registered successfully!<br>Our team will contact you shortly.</p>
+                <div id="regIdBadge"
+                    style="display:inline-block; margin-top:16px; padding:8px 24px; background:#f0fdf4; border:2px solid #86efac; border-radius:50px; color:#16a34a; font-weight:700; font-size:1rem;">
+                    Registration ID: #—
+                </div>
+                <div id="regDetails"
+                    style="background:#f8f3ff; border-radius:24px; padding:18px 22px; margin-top:18px; text-align:left; font-size:1rem; color:#334155; line-height:2.2; border:1px solid rgba(75,0,130,0.1);">
+                </div>
+                <button
+                    onclick="document.getElementById('successCard').style.display='none'; document.getElementById('registrationForm').style.display='block'; document.getElementById('registrationForm').reset(); document.getElementById('registrationModal').style.display='none'; document.body.style.overflow='auto';"
+                    style="margin-top:22px; padding:14px 36px; background:linear-gradient(145deg,#4B0082,#6b2db0); color:white; border:none; border-radius:50px; font-size:1.1rem; cursor:pointer; font-weight:600;">
+                    <i class="fas fa-check"></i> Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Beautiful Go to Top Button -->
+    <button onclick="scrollToTop()" id="goTopBtn" class="go-top" title="Go to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+
+    <!-- FOOTER - CREATIVE WITH LOGO -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-logo-section">
+                <div class="footer-logo-wrapper">
+                    <img src="assets/logo.jpeg" alt="Roriri Logo" class="footer-logo-img">
+                    <h2>Roriri Software</h2>
+                </div>
+                <p><i class="fas fa-map-marker-alt"></i> Kalakkad, Keela Karuvelankulam, Tirunelveli, Tamil Nadu-627502
+                </p>
+                <p><i class="fas fa-phone-alt"></i> +91 7338941579</p>
+                <p><i class="fas fa-envelope"></i> admin@roririsoft.com</p>
+                <p><i class="far fa-clock"></i> Mon – Sat · 9:00 – 17:00</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+                    <li><a href="packages.html"><i class="fas fa-chevron-right"></i> Visit Packages</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Programs</h4>
+                <ul>
+                    <li><i class="fas fa-building"></i> Live IT Company Tour</li>
+                    <li><i class="fas fa-diagram-project"></i> Real Project Workflow</li>
+                    <li><i class="fas fa-people-arrows"></i> Team Meeting & Agile Process</li>
+                    <li><i class="fas fa-file-signature"></i> Resume Building Session</li>
+                    <li><i class="fas fa-handshake"></i> HR Interview Tips</li>
+                    <li><i class="fas fa-database"></i> Database & Server Access Demo</li>
+                    <li><i class="fas fa-cloud-sun"></i> Cloud Computing Basics</li>
+                    <li><i class="fas fa-code-branch"></i> Git & Version Control Demo</li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Connect With Us</h4>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/roriri_it_park/" target="_blank" rel="noopener noreferrer"><i
+                            class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/RoririSoftwareSolutionsPvtLtd/" target="_blank"
+                        rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.linkedin.com/company/roriri-software-solutions-pvt-ltd/" target="_blank"
+                        rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.youtube.com/@roriri_soft" target="_blank" rel="noopener noreferrer"><i
+                            class="fab fa-youtube"></i></a>
+                </div>
+                <p style="margin-top: 1.5rem;"><i class="fas fa-star" style="color: #f5b342;"></i> Shaping Engineers for
+                    Tomorrow</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="credits">© 2025 Roriri Software Solutions <i class="fas fa-heart"></i> Industrial Visit Division
+            </div>
+            <div class="legal"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a></div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const modal = document.getElementById('registrationModal');
+            const closeBtn = document.getElementById('closeModal');
+            const scanButton = document.getElementById('scanButton');
+
+            function openModal() { modal.style.display = 'block'; document.body.style.overflow = 'hidden'; }
+            function closeModal() { modal.style.display = 'none'; document.body.style.overflow = 'auto'; }
+
+            scanButton.addEventListener('click', openModal);
+            closeBtn.addEventListener('click', closeModal);
+            window.addEventListener('click', (e) => { if (e.target == modal) closeModal(); });
+
+            function showError(msg) {
+                const b = document.getElementById('errorBanner');
+                document.getElementById('errorMsg').textContent = msg;
+                b.style.display = 'flex';
+                setTimeout(() => b.style.display = 'none', 6000);
+            }
+
+            const form = document.getElementById('registrationForm');
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+
+                const btn = document.getElementById('submitBtn');
+                const spinner = document.getElementById('btnSpinner');
+                const btnText = document.getElementById('btnText');
+                document.getElementById('errorBanner').style.display = 'none';
+
+                const fd = new FormData(form);
+
+                if (!fd.get('name')) return showError('⚠️ Please enter your Full Name!');
+                if (!fd.get('email')) return showError('⚠️ Please enter your Email!');
+                if (!fd.get('phone')) return showError('⚠️ Please enter your Phone Number!');
+                if (!fd.get('college')) return showError('⚠️ Please enter your College Name!');
+                if (!fd.get('package')) return showError('⚠️ Please select a Package!');
+                if (!fd.get('date')) return showError('⚠️ Please select a Visit Date!');
+
+                const payload = {
+                    name: fd.get('name'),
+                    email: fd.get('email'),
+                    phone: fd.get('phone'),
+                    college: fd.get('college'),
+                    year: fd.get('year'),
+                    package: fd.get('package'),
+                    students: fd.get('students') || 1,
+                    meal: fd.get('meal') || 'veg',
+                    visit_date: fd.get('date'),
+                    message: fd.get('message') || ''
+                };
+
+                btn.disabled = true;
+                spinner.style.display = 'inline-block';
+                btnText.style.display = 'none';
+
+                try {
+                    const res = await fetch('http://localhost/IV/register.php', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await res.json();
+
+                    if (data.success) {
+                        const r = data.registration;
+                        form.style.display = 'none';
+                        document.getElementById('successCard').style.display = 'block';
+                        document.getElementById('regIdBadge').textContent = 'Registration ID: #' + r.id;
+                        document.getElementById('regDetails').innerHTML =
+                            '<b>👤 Name:</b> ' + r.full_name + '<br>' +
+                            '<b>🏫 College:</b> ' + r.college_name + '<br>' +
+                            '<b>📦 Package:</b> ' + r.package_name + '<br>' +
+                            '<b>👥 Students:</b> ' + r.num_students + '<br>' +
+                            '<b>💰 Total:</b> ₹' + r.total_amount + '<br>' +
+                            '<b>📅 Date:</b> ' + r.visit_date + '<br>' +
+                            '<b>🍽️ Meal:</b> ' + r.meal_pref.toUpperCase();
+                        form.reset();
+                    } else {
+                        showError('❌ ' + (data.error || 'Registration failed. Try again.'));
+                    }
+                } catch (err) {
+                    showError('❌ Cannot connect to server. Please check if XAMPP Apache & MySQL are running.');
+                } finally {
+                    btn.disabled = false;
+                    spinner.style.display = 'none';
+                    btnText.style.display = 'inline-flex';
+                }
+            });
+        });
+
+        // ===== BEAUTIFUL GO TO TOP BUTTON FUNCTIONALITY =====
+        const goTopBtn = document.getElementById('goTopBtn');
+
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 300) {
+                goTopBtn.classList.add('show');
+            } else {
+                goTopBtn.classList.remove('show');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Hide button initially
+        window.addEventListener('load', function () {
+            if (window.scrollY <= 300) {
+                goTopBtn.classList.remove('show');
+            }
+        });
+    </script>
+
+</body>
+
+</html>

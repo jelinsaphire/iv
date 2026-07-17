@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roriri · Industrial Visit</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background-color: #f4f7fc;
+            color: #1e2b3a;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* ==== NAVIGATION – CLEAN, NO UNDERLINE/BOX, WITH YOUR COMPANY LOGO ==== */
+        nav {
+            background: white;
+            padding: 0.7rem 3rem;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.02);
+            border-bottom: 1px solid #eef2f6;
+            position: sticky;
+            top: 0;
+            z-index: 200;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 2.8rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* COMPANY LOGO (image) – clickable to roririsoft.com */
+        nav ul li:first-child {
+            margin-right: auto;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .company-logo {
+            height: 48px;
+            width: auto;
+            display: block;
+            object-fit: contain;
+            transition: transform 0.3s ease;
+        }
+
+        .company-logo:hover {
+            transform: scale(1.05);
+        }
+
+        /* nav links – zero underline/box */
+        nav ul li a {
+            text-decoration: none !important;
+            border: none !important;
+            outline: none;
+            box-shadow: none;
+            font-weight: 530;
+            font-size: 1.18rem;
+            color: #2c3f5c;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 0.4rem 0;
+            background: transparent;
+            transition: color 0.2s;
+        }
+
+        nav ul li a i {
+            color: #6b3f8c;
+            font-size: 1.25rem;
+            transition: color 0.2s;
+        }
+
+        nav ul li a:hover {
+            color: #4B0082;
+            border: none;
+        }
+
+        nav ul li a:hover i {
+            color: #4B0082;
+        }
+
+        nav ul li a.active {
+            color: #4B0082;
+            font-weight: 620;
+            border: none;
+        }
+
+        nav ul li a.active i {
+            color: #4B0082;
+        }
+
+        /* ==== HERO with YOUR COMPANY PHOTO ==== */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+                url('assets/roriri.jpg');
+            background-size: cover;
+            background-position: center 25%;
+            height: 92vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 1.5rem;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.02em;
+            text-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            font-weight: 350;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #4B0082;
+            color: white;
+            padding: 1rem 3rem;
+            border-radius: 60px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 20px 30px -10px rgba(75, 0, 130, 0.4);
+            transition: 0.25s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn:hover {
+            background: #2e0057;
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 28px 35px -12px #28004b;
+        }
+
+        /* ==== ABOUT SECTION ==== */
+        .about {
+            padding: 6rem 2rem;
+            background: white;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: #0f2b40;
+            letter-spacing: -0.01em;
+            margin-bottom: 1.5rem;
+        }
+
+        .about>p {
+            max-width: 800px;
+            margin: 0 auto 4rem auto;
+            font-size: 1.35rem;
+            color: #2c445e;
+            background: #f0f5fe;
+            padding: 1.5rem 2.8rem;
+            border-radius: 80px;
+            line-height: 1.6;
+            box-shadow: 0 6px 14px rgba(0, 40, 80, 0.06);
+        }
+
+        /* feature cards */
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 3rem;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .feature-box {
+            background: #ffffff;
+            padding: 3rem 2rem;
+            width: 340px;
+            border-radius: 40px;
+            box-shadow: 0 25px 45px -18px rgba(60, 20, 100, 0.25), 0 10px 20px -8px rgba(0, 0, 0, 0.05);
+            transition: all 0.35s ease;
+            border: 1px solid rgba(180, 150, 210, 0.2);
+            text-align: center;
+        }
+
+        .feature-box:nth-child(1) {
+            background: linear-gradient(145deg, #ffffff, #fbf5ff);
+            border-bottom: 6px solid #8a4fff;
+        }
+
+        .feature-box:nth-child(2) {
+            background: linear-gradient(145deg, #ffffff, #f0f8ff);
+            border-bottom: 6px solid #ff7e5f;
+        }
+
+        .feature-box:nth-child(3) {
+            background: linear-gradient(145deg, #ffffff, #f1ffe7);
+            border-bottom: 6px solid #2fa78b;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-20px) scale(1.02);
+            box-shadow: 0 40px 55px -18px #4B0082;
+        }
+
+        .feature-box i {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            background: #4B0082;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .feature-box h3 {
+            font-size: 2.2rem;
+            font-weight: 680;
+            margin-bottom: 1rem;
+            color: #14273e;
+        }
+
+        .feature-box p {
+            font-size: 1.2rem;
+            color: #2f4462;
+            padding: 0 0.8rem;
+        }
+
+        /* Animated stat card */
+        .stats-wrapper {
+            max-width: 1200px;
+            margin: 2rem auto 4rem;
+            padding: 0 2rem;
+        }
+
+        .stats-header h2 {
+            font-size: 3.2rem;
+            text-align: center;
+            color: #0f2b40;
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(75, 0, 130, 0.2);
+            border-radius: 40px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 20px 30px -15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            animation: floatGlow 4s ease-in-out infinite;
+        }
+
+        .stat-card:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .stat-card:nth-child(2) {
+            animation-delay: 0.6s;
+        }
+
+        .stat-card:nth-child(3) {
+            animation-delay: 1.2s;
+        }
+
+        .stat-card:nth-child(4) {
+            animation-delay: 1.8s;
+        }
+
+        @keyframes floatGlow {
+            0% {
+                transform: translateY(0px);
+                box-shadow: 0 20px 30px -15px rgba(75, 0, 130, 0.3);
+            }
+
+            50% {
+                transform: translateY(-10px);
+                box-shadow: 0 30px 45px -12px #4B0082;
+                border-color: #b180ff;
+            }
+
+            100% {
+                transform: translateY(0px);
+                box-shadow: 0 20px 30px -15px rgba(75, 0, 130, 0.3);
+            }
+        }
+
+        .stat-icon {
+            font-size: 3.5rem;
+            color: #4B0082;
+            margin-bottom: 1rem;
+            animation: pulseIcon 2.5s ease-in-out infinite;
+        }
+
+        @keyframes pulseIcon {
+            0% {
+                transform: scale(1);
+                opacity: 0.9;
+            }
+
+            50% {
+                transform: scale(1.15);
+                opacity: 1;
+                text-shadow: 0 0 15px #b180ff;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 0.9;
+            }
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 800;
+            color: #1e2b3a;
+            line-height: 1.2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .stat-number span {
+            font-size: 2.5rem;
+            color: #b180ff;
+            animation: sparkle 2s infinite;
+        }
+
+        @keyframes sparkle {
+
+            0%,
+            100% {
+                opacity: 0.8;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+                color: #ffd966;
+            }
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2e405b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+            background: rgba(75, 0, 130, 0.05);
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            display: inline-block;
+        }
+
+        /* ========== IMPROVED FOOTER ========== */
+        .site-footer {
+            background: #0a1220;
+            color: #e2e9f2;
+            padding: 4rem 3rem 2rem;
+            font-size: 1rem;
+            border-top: 5px solid #4B0082;
+        }
+
+        .footer-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2.5rem;
+        }
+
+        .footer-col p {
+            margin: 0.8rem 0;
+            opacity: 0.85;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-col p i {
+            color: #b180ff;
+            width: 24px;
+            font-size: 1.1rem;
+        }
+
+        .footer-col h4 {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.01em;
+            border-left: 4px solid #9f6eff;
+            padding-left: 1rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-col ul li a {
+            color: #cbd5e6;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .footer-col ul li a i {
+            color: #9d75cf;
+            font-size: 0.9rem;
+            width: 22px;
+        }
+
+        .footer-col ul li a:hover {
+            color: white;
+            transform: translateX(6px);
+        }
+
+        .footer-col ul li a:hover i {
+            color: #c59eff;
+        }
+
+        /* Footer Logo */
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-logo-img {
+            height: 50px;
+            width: auto;
+            border-radius: 10px;
+        }
+
+        .footer-logo h3 {
+            font-size: 1.4rem;
+            color: white;
+            margin: 0;
+        }
+
+        .footer-col p {
+            margin: 0.8rem 0;
+            opacity: 0.85;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-col p i {
+            color: #b180ff;
+            width: 26px;
+            font-size: 1.2rem;
+        }
+
+        /* Social Icons */
+        .social-links {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            color: white;
+            background: #1e2740;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: #4B0082;
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            max-width: 1300px;
+            margin: 0 auto;
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: #8a9bb8;
+            font-size: 0.9rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-bottom .credits i {
+            color: #b180ff;
+            margin: 0 3px;
+        }
+
+        .footer-bottom .legal a {
+            color: #8a9bb8;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.2s;
+        }
+
+        .footer-bottom .legal a:hover {
+            color: white;
+        }
+
+        /* Programs list - no click */
+        .footer-col ul li:not(.has-link) {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #cbd5e6;
+            font-size: 0.95rem;
+            cursor: default;
+        }
+
+        .footer-col ul li:not(.has-link) i {
+            color: #9d75cf;
+            font-size: 0.9rem;
+            width: 22px;
+        }
+
+        /* ========== BEAUTIFUL GO TO TOP BUTTON ========== */
+        .go-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, #4B0082, #7B2F9D);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            box-shadow: 0 5px 20px rgba(75, 0, 130, 0.4);
+        }
+
+        .go-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .go-top:hover {
+            background: linear-gradient(135deg, #7B2F9D, #4B0082);
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 10px 30px rgba(75, 0, 130, 0.6);
+        }
+
+        /* responsive */
+        @media (max-width: 968px) {
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 700px) {
+            nav ul {
+                gap: 1.5rem;
+                padding: 0.5rem 0;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .about h2 {
+                font-size: 2.2rem;
+            }
+
+            .about>p {
+                font-size: 1.1rem;
+                padding: 1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-col h4 {
+                text-align: center;
+                border-left: none;
+                border-bottom: 2px solid #9f6eff;
+                padding-bottom: 0.5rem;
+                display: inline-block;
+            }
+
+            .footer-col p {
+                justify-content: center;
+            }
+
+            .footer-col ul li a {
+                justify-content: center;
+            }
+
+            .footer-logo {
+                justify-content: center;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 0.8rem;
+                text-align: center;
+            }
+
+            .footer-bottom .legal a {
+                margin: 0 0.8rem;
+            }
+
+            .go-top {
+                width: 45px;
+                height: 45px;
+                font-size: 1.4rem;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .go-top {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION – WITH CLICKABLE LOGO TO roririsoft.com -->
+    <nav>
+        <ul>
+            <li onclick="window.open('https://roririsoft.com', '_blank')">
+                <img src="assets/logon.png" alt="Roriri logo" class="company-logo">
+            </li>
+            <li><a href="index.html" class="active"> Home</a></li>
+            <li><a href="gallery.html"> Gallery</a></li>
+            <li><a href="packages.html"> Packages</a></li>
+            <li><a href="contact.html"> Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Roriri Software Solutions</h1>
+            <p>
+                We provide Industrial Visit programs that give students real-time
+                exposure to live web development projects through expert sessions,
+                live demos and interactive discussions.
+            </p>
+            <a href="packages.html" class="btn">View Packages</a>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="about">
+        <h2>About Our Industrial Visit</h2>
+        <p>
+            Our Industrial Visit programs are designed to bridge the gap
+            between academic learning and real IT industry experience.
+            Students get exposure to live project demonstrations,
+            team activities, innovation sessions and fun experiences.
+        </p>
+        <div class="features">
+            <div class="feature-box">
+                <i class="fas fa-microchip"></i>
+                <h3>Live Tech Sessions</h3>
+                <p>Real-time project demos by industry experts.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-users"></i>
+                <h3>Interactive Activities</h3>
+                <p>Fun games, team building and engaging sessions.</p>
+            </div>
+            <div class="feature-box">
+                <i class="fas fa-certificate"></i>
+                <h3>Certification</h3>
+                <p>All participants receive an official certificate.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <div class="stats-wrapper">
+        <div class="stats-header">
+            <h2>Our Achievements</h2>
+        </div>
+        <div class="stats-grid" id="statsGrid">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-smile"></i></div>
+                <div class="stat-number"><span class="counter" data-target="1000">0</span><span>+</span></div>
+                <div class="stat-label">SATISFIED PEOPLE</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+                <div class="stat-number"><span class="counter" data-target="10">0</span></div>
+                <div class="stat-label">IVS COMPLETED</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-user-tie"></i></div>
+                <div class="stat-number"><span class="counter" data-target="30">0</span><span>+</span></div>
+                <div class="stat-label">STAFF COUNT</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-graduation-cap"></i></div>
+                <div class="stat-number"><span class="counter" data-target="2000">0</span><span>+</span></div>
+                <div class="stat-label">STUDENTS COUNT</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== IMPROVED FOOTER SECTION ========== -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <!-- Column 1: Company Info with Logo -->
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <img src="assets/logo.jpeg" alt="Roriri Logo" class="footer-logo-img">
+                    <h3>Roriri Software</h3>
+                </div>
+                <p><i class="fas fa-map-marker-alt"></i> Kalakkad, Keela Karuvelankulam, Tirunelveli, Tamil Nadu-627502
+                </p>
+                <p><i class="fas fa-phone-alt"></i> +91 7338941579</p>
+                <p><i class="fas fa-envelope"></i> admin@roririsoft.com</p>
+                <p><i class="far fa-clock"></i> Mon – Sat · 9:00 – 17:00</p>
+            </div>
+
+            <!-- Column 2: Quick Links -->
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+                    <li><a href="packages.html"><i class="fas fa-chevron-right"></i> Visit Packages</a></li>
+                    <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Column 3: Programs -->
+            <div class="footer-col">
+                <h4>Programs</h4>
+                <ul>
+                    <li><i class="fas fa-building"></i> Live IT Company Tour</li>
+                    <li><i class="fas fa-diagram-project"></i> Real Project Workflow</li>
+                    <li><i class="fas fa-people-arrows"></i> Team Meeting & Agile Process</li>
+                    <li><i class="fas fa-file-signature"></i> Resume Building Session</li>
+                    <li><i class="fas fa-handshake"></i> HR Interview Tips</li>
+                    <li><i class="fas fa-database"></i> Database & Server Access Demo</li>
+                    <li><i class="fas fa-cloud-sun"></i> Cloud Computing Basics</li>
+                    <li><i class="fas fa-code-branch"></i> Git & Version Control Demo</li>
+                </ul>
+            </div>
+            <!-- Column 4: Social Media -->
+            <div class="footer-col">
+                <h4>Connect With Us</h4>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/roriri_it_park/" target="_blank"><i
+                            class="fab fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/RoririSoftwareSolutionsPvtLtd/" target="_blank"><i
+                            class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.linkedin.com/company/roriri-software-solutions-pvt-ltd/" target="_blank"><i
+                            class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.youtube.com/@roriri_soft" target="_blank"><i class="fab fa-youtube"></i></a>
+                </div>
+                <p style="margin-top: 1.5rem; font-size: 0.9rem;">
+                    <i class="fas fa-star" style="color: #f5b342;"></i> Shaping Future Engineers
+                </p>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="footer-bottom">
+            <div class="credits">
+                © 2025 Roriri Software Solutions <i class="fas fa-heart" style="color: #b180ff;"></i> Industrial Visit
+                Division
+            </div>
+        </div>
+    </footer>
+
+    <!-- Beautiful Go to Top Button -->
+    <button onclick="scrollToTop()" id="goTopBtn" class="go-top" title="Go to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Counter animation for stats
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                let current = 0;
+                const increment = Math.ceil(target / 40);
+                const update = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.innerText = current;
+                        requestAnimationFrame(update);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                update();
+            });
+        }
+        window.addEventListener('load', animateCounters);
+
+        // Restart counters when stats section comes into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.counter');
+                    counters.forEach(counter => { counter.innerText = '0'; });
+                    animateCounters();
+                }
+            });
+        }, { threshold: 0.3 });
+        observer.observe(document.getElementById('statsGrid'));
+
+        // ===== BEAUTIFUL GO TO TOP BUTTON FUNCTIONALITY =====
+        const goTopBtn = document.getElementById('goTopBtn');
+
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 300) {
+                goTopBtn.classList.add('show');
+            } else {
+                goTopBtn.classList.remove('show');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Hide button initially
+        window.addEventListener('load', function () {
+            if (window.scrollY <= 300) {
+                goTopBtn.classList.remove('show');
+            }
+        });
+    </script>
+
+</body>
+
+</html>
